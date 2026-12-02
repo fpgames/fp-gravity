@@ -27,6 +27,18 @@
 
 ---
 
+## 实机演示视频
+
+<div align="center">
+
+[![FP Gravity 实机演示预览（点击观看完整 1080p60 有声视频）](PublishRes/GameplayPreview.webp)](https://www.taptap.cn/video/5061622)
+
+**完整 1080p60 有声视频（32s）**：[TapTap 在线观看](https://www.taptap.cn/video/5061622) · [GitHub Release 下载 MP4 原片](https://github.com/fpgames/fp-gravity/releases/download/v1.0.1/fp-gravity-gameplay.mp4)
+
+</div>
+
+---
+
 ## 实机画面
 
 | 关卡探索与重力翻转 | 机关解谜与平台跳跃 |
