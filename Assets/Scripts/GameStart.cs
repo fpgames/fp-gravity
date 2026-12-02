@@ -23,9 +23,10 @@ public class GameStart : MonoBehaviour
     public float blinkInterval = 0.2f; // 闪烁间隔
     
     [Header("TapTap SDK Configuration")]
+    public bool enableTapTapVerification = false; // 开源版本默认跳过 TapTap 启动校验，方便本地直接试玩
     public bool enableLog = false; // 是否开启日志
     
-    // TapTap SDK 配置信息 (直接在代码中配置)
+    // TapTap SDK 配置信息 (如需启用 TapTap PC 校验，请替换为自己的应用凭证并将 enableTapTapVerification 设为 true)
     private const string CLIENT_ID = "YOUR_TAPTAP_CLIENT_ID";
     private const string CLIENT_TOKEN = "YOUR_TAPTAP_CLIENT_TOKEN";
     private const string CLIENT_PUBLIC_KEY = "YOUR_TAPTAP_CLIENT_PUBLIC_KEY";
@@ -40,6 +41,22 @@ public class GameStart : MonoBehaviour
     {
         // 初始化UI
         InitializeUI();
+        
+        if (!enableTapTapVerification || CLIENT_ID == "YOUR_TAPTAP_CLIENT_ID")
+        {
+            isTapTapVerified = true;
+            isUserLoggedIn = true;
+            if (statusText != null)
+            {
+                statusText.gameObject.SetActive(false);
+            }
+            if (GameStartText != null)
+            {
+                GameStartText.gameObject.SetActive(true);
+            }
+            anyKeySubscription = InputSystem.onAnyButtonPress.Call(OnAnyButtonPressed);
+            return;
+        }
         
         // 先进行TapTap SDK初始化和校验
         StartCoroutine(InitializeTapTapSDK());
